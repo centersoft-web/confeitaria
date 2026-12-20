@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="manifest" href="./manifest.json">
+    <link rel="manifest" href="/confeitaria/manifest.json">
     <meta name="theme-color" content="#060b1a">
     <meta name="description"
           content="-Aplicação para cadastrar pedidos, acompanhar vendas e controlar valores recebidos e pendentes."> 
@@ -410,12 +410,22 @@
         inicializarFiltros();
         renderizar();
    </script>
+    
 <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/confeitaria/sw.js", {
-    scope: "/confeitaria/"
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/confeitaria/sw.js", {
+      scope: "/confeitaria/"
+    })
+    .then(() => {
+      console.log("Service Worker registrado com sucesso!");
+    })
+    .catch((error) => {
+      console.error("Erro no Service Worker:", error);
+    });
   });
 }
 </script>
+
 </body>
 </html>
